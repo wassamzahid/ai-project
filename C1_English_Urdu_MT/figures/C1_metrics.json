@@ -1,0 +1,154 @@
+{
+  "train_cleaning": {
+    "raw": 753913,
+    "non_empty": 753913,
+    "deduplicated": 724408,
+    "has_urdu_script": 722898,
+    "max_len_30": 434249,
+    "ratio_le_3": 431215
+  },
+  "val_cleaning": {
+    "raw": 2000,
+    "non_empty": 2000,
+    "deduplicated": 1860,
+    "has_urdu_script": 1833,
+    "max_len_30": 1353,
+    "ratio_le_3": 1331
+  },
+  "train_sub_size": 50000,
+  "val_clean_size": 1331,
+  "test_size": 2000,
+  "en_mean_words": 13.82,
+  "en_median_words": 13.0,
+  "ur_mean_words": 15.97,
+  "ur_median_words": 15.0,
+  "en_word_vocab": 31964,
+  "ur_word_vocab": 19783,
+  "en_test_word_oov_pct": 6.15,
+  "ur_test_word_oov_pct": 4.68,
+  "bpe_vocab": 8000,
+  "model1_params": 2799136,
+  "epochs_run": 3,
+  "train_losses": [
+    6.1027,
+    5.4382,
+    4.9969
+  ],
+  "val_losses": [
+    7.3726,
+    7.7794,
+    8.1535
+  ],
+  "train_time_sec": 951.5,
+  "mt_results": [
+    {
+      "Model": "Model 1: BiGRU+Attn (Greedy)",
+      "sacreBLEU": 0.22,
+      "chrF": 9.14
+    },
+    {
+      "Model": "Model 1: BiGRU+Attn (Beam k=4)",
+      "sacreBLEU": 0.39,
+      "chrF": 9.98
+    },
+    {
+      "Model": "Model 2: MarianMT (opus-mt-en-ur)",
+      "sacreBLEU": 26.7,
+      "chrF": 44.22
+    }
+  ],
+  "bucket_results": [
+    {
+      "Bucket": "1-5",
+      "Count": 446,
+      "M1_Greedy": 0.02,
+      "M1_Beam4": 0.04,
+      "M2_Marian": 30.51
+    },
+    {
+      "Bucket": "6-10",
+      "Count": 457,
+      "M1_Greedy": 0.09,
+      "M1_Beam4": 0.19,
+      "M2_Marian": 24.53
+    },
+    {
+      "Bucket": "11-20",
+      "Count": 469,
+      "M1_Greedy": 0.17,
+      "M1_Beam4": 0.42,
+      "M2_Marian": 26.57
+    },
+    {
+      "Bucket": "21+",
+      "Count": 628,
+      "M1_Greedy": 0.46,
+      "M1_Beam4": 0.59,
+      "M2_Marian": 26.34
+    }
+  ],
+  "empty_outputs": 0,
+  "repetition_outputs": 1965,
+  "examples": [
+    {
+      "source": "My 50 hours of community service meant cleaning a city I didn't care about.",
+      "reference": "کے بارے میں میں پرواہ نہیں ایک شہر کی صفائی کا مطلب کمیونٹی کی خدمت میری 50 گھنٹے",
+      "model1_beam": "اور ہم نے اس کے لئے) نے اس کے لئے) کے لئے) کے لئے) کے لئے) کے لئے) کے لئے) ہے اور ہم نے اس کے لئے) ہے، اور اس کے",
+      "model2_marian": "کمیونٹی سروس کے 50 گھنٹے کا مطلب تھا کہ میں نے اس شہر کی صفائی نہیں کی تھی."
+    },
+    {
+      "source": "UM, HE'S MY MOM'S BOYFRIEND.",
+      "reference": "UM، وہ میری ماں اور پریمی کے.",
+      "model1_beam": "اور ہم نے اس کے لئے) نے اس کے لئے) کے لئے) کے لئے) کے لئے) کے لئے) ہے اور ہم نے اس کے لئے) ہے اور ہم نے اس کے لئے)",
+      "model2_marian": "Sangmin، وہ میری ماں کے دوست ہے."
+    },
+    {
+      "source": "Family lives in Kuwait. We've been listening in on their calls.",
+      "reference": "فون کال سننے سے پتہ چلا کہ اس کا خاندان کویت میں ہے",
+      "model1_beam": "اور ہم نے اس کے لئے) نے اس کے لئے) کے لئے) کے لئے) کے لئے) کے لئے) ہے اور ہم نے اس کے لئے) ہے اور ہم نے اس کے لئے)",
+      "model2_marian": "ہم نے ان کی بات سنی ہے."
+    },
+    {
+      "source": "WHEN THE SKY is split asunder,",
+      "reference": "جب آسمان شگافتہ ہوجائے گا",
+      "model1_beam": "اور ہم نے ان کے لئے) سے) سے) سے) سے) سے) سے) سے) سے) سے) سے) سے) سے) ہے، اور اس کے لئے) ہے اور",
+      "model2_marian": "جب آسمان پھٹ جائے گا"
+    },
+    {
+      "source": "His heart did not lie of what he saw.",
+      "reference": "(اُن کے) دل نے اُس کے خلاف نہیں جانا جو (اُن کی) آنکھوں نے دیکھا،",
+      "model1_beam": "اور ہم نے اس کے لئے) کے لئے) کے لئے) کے لئے) ہے، اور ہم نے ان کے لئے) میں سے) سے) سے) سے) سے) سے) ہے اور",
+      "model2_marian": "دل نے جھوٹ نہیں کہا جسے (پیغمبر نے) دیکھا"
+    },
+    {
+      "source": "Blogger Mehreen Kasana wrote on her blog:",
+      "reference": "بلاگر مہرین کسانہ نے اپنے بلاگ پر لکھا:",
+      "model1_beam": "اور ہم نے اس کے لئے) نے اس کے لئے) کے لئے) کے لئے) کے لئے) کے لئے) ہے اور ہم نے اس کے لئے) سے) سے) سے) سے)",
+      "model2_marian": "وزیرِاعظم الوہ نے اپنے بلاگ پر لکھا:"
+    },
+    {
+      "source": "I'm really, really scared, dad!",
+      "reference": "میں واقعی ہوں، واقعی ڈر، والد صاحب!",
+      "model1_beam": "اور ہم نے اس کے لئے) نے اس کے لئے) کے لئے) کے لئے) ہے، اور ہم نے اس کے لئے) میں سے) سے) سے) سے) سے) ہے اور",
+      "model2_marian": "میں واقعی ہوں، واقعی ڈر، والد صاحب!"
+    },
+    {
+      "source": "-what kid... when they shot me, I'd forgotten my amulet.",
+      "reference": "جب مجھے گولی لگی تھی ، میں تعویذ گھر بھول گیا تھا",
+      "model1_beam": "اور ہم نے اس کے لئے) نے اس کے لئے) نے اس کے لئے) کے لئے) کے لئے) کے لئے) ہے اور ہم نے اس کے لئے) سے) سے) سے)",
+      "model2_marian": "جب مجھے گولی لگی تو میں نے اپنے ساتھی کو بھول گیا تھا"
+    },
+    {
+      "source": "WHAT YOU AND YOUR DAD HAVE.",
+      "reference": "مجھے احترام تم جاننا چاہتے ہو.",
+      "model1_beam": "اور ہم نے ان کے لئے) سے) سے) سے) سے) سے) سے) سے) سے) سے) سے) سے) سے) ہے، اور اس کے لئے) ہے اور",
+      "model2_marian": "تم اور تمہارے والد نے کیا ہے."
+    },
+    {
+      "source": "Unless by Our benevolence, to reap advantage for a time.",
+      "reference": "لیکن ہم اپنی طرف سے رحمت کرتے ہیں اور ایک مدت تک کے لئے انہیں فائدے دے رہے ہیں",
+      "model1_beam": "اور ہم نے اس کے لئے) نے اس کے لئے) کے لئے) کے لئے) کے لئے) کے لئے) ہے اور ہم نے اس کے لئے) سے) سے) سے) سے)",
+      "model2_marian": "مگر یہ کہ خود ہماری رحمت شامل حال ہوجائے اور ہم ایک مدّت تک آرام کرنے دیں"
+    }
+  ]
+}
