@@ -1,0 +1,170 @@
+{
+  "n_raw": 23486,
+  "n_dropped_empty": 845,
+  "n_clean": 22641,
+  "rating_counts": {
+    "1": 821,
+    "2": 1549,
+    "3": 2823,
+    "4": 4908,
+    "5": 12540
+  },
+  "train_size": 15848,
+  "val_size": 3396,
+  "test_size": 3397,
+  "best_model": "LightGBM (cw=balanced)",
+  "results": [
+    {
+      "Model": "LogReg (cw=None)",
+      "Search Space": "C in {0.5,1,3,5}, cw=None",
+      "Selected": "C=5.0",
+      "Accuracy": 0.6515,
+      "Macro-F1": 0.4509,
+      "Weighted-F1": 0.6335,
+      "Ordinal MAE": 0.4319,
+      "Recall_1_5": [
+        0.228,
+        0.237,
+        0.392,
+        0.389,
+        0.892
+      ]
+    },
+    {
+      "Model": "LogReg (cw=balanced)",
+      "Search Space": "C in {0.5,1,3,5}, cw=balanced",
+      "Selected": "C=1.0",
+      "Accuracy": 0.6353,
+      "Macro-F1": 0.4866,
+      "Weighted-F1": 0.6448,
+      "Ordinal MAE": 0.4501,
+      "Recall_1_5": [
+        0.48,
+        0.323,
+        0.443,
+        0.487,
+        0.785
+      ]
+    },
+    {
+      "Model": "LinearSVC (cw=None)",
+      "Search Space": "C in {0.1,0.5,1,2}, cw=None",
+      "Selected": "C=2.0",
+      "Accuracy": 0.6329,
+      "Macro-F1": 0.4279,
+      "Weighted-F1": 0.6154,
+      "Ordinal MAE": 0.4698,
+      "Recall_1_5": [
+        0.244,
+        0.22,
+        0.354,
+        0.364,
+        0.878
+      ]
+    },
+    {
+      "Model": "LinearSVC (cw=balanced)",
+      "Search Space": "C in {0.1,0.5,1,2}, cw=balanced",
+      "Selected": "C=0.1",
+      "Accuracy": 0.6556,
+      "Macro-F1": 0.4838,
+      "Weighted-F1": 0.6453,
+      "Ordinal MAE": 0.4316,
+      "Recall_1_5": [
+        0.463,
+        0.336,
+        0.439,
+        0.339,
+        0.88
+      ]
+    },
+    {
+      "Model": "LightGBM (cw=None)",
+      "Search Space": "leaves in {31,63}, n=250, cw=None",
+      "Selected": "leaves=31, n=250",
+      "Accuracy": 0.6506,
+      "Macro-F1": 0.4369,
+      "Weighted-F1": 0.6232,
+      "Ordinal MAE": 0.4492,
+      "Recall_1_5": [
+        0.187,
+        0.224,
+        0.375,
+        0.346,
+        0.915
+      ]
+    },
+    {
+      "Model": "LightGBM (cw=balanced)",
+      "Search Space": "leaves in {31,63}, n=250, cw=balanced",
+      "Selected": "leaves=31, n=250",
+      "Accuracy": 0.6447,
+      "Macro-F1": 0.4934,
+      "Weighted-F1": 0.6469,
+      "Ordinal MAE": 0.4304,
+      "Recall_1_5": [
+        0.382,
+        0.297,
+        0.462,
+        0.469,
+        0.814
+      ]
+    }
+  ],
+  "ablation": [
+    {
+      "Modality": "Structured",
+      "Accuracy": 0.2487,
+      "Macro-F1": 0.1975,
+      "Weighted-F1": 0.2903,
+      "Ordinal MAE": 1.5879
+    },
+    {
+      "Modality": "Text",
+      "Accuracy": 0.642,
+      "Macro-F1": 0.4901,
+      "Weighted-F1": 0.6441,
+      "Ordinal MAE": 0.4295
+    },
+    {
+      "Modality": "Combined",
+      "Accuracy": 0.6447,
+      "Macro-F1": 0.4934,
+      "Weighted-F1": 0.6469,
+      "Ordinal MAE": 0.4304
+    }
+  ],
+  "reframing_3class": {
+    "Accuracy": 0.819,
+    "Macro-F1": 0.6383,
+    "Weighted-F1": 0.827,
+    "Recall_Neg_Neu_Pos": [
+      0.5634,
+      0.4882,
+      0.9072
+    ]
+  },
+  "total_errors": 1207,
+  "off_by_1_pct": 82.7,
+  "confusions_4_5": 551,
+  "misclassified_examples": [
+    {
+      "true_rating": 4,
+      "pred_rating": 5,
+      "department": "Dresses",
+      "text": "I'm over 50 and over 150 lbs and love this dress! The large is perfect for me and is just my style - not too baggy but just shapely enough to where to the office with or without leggings, as the fall "
+    },
+    {
+      "true_rating": 3,
+      "pred_rating": 5,
+      "department": "Tops",
+      "text": "Really cute for summer I had to call so many stores to track this shirt down and in the end it wasn't worth it. i got an xs and it was quite baggy. i never buy petite shirts because i feel like they a"
+    },
+    {
+      "true_rating": 2,
+      "pred_rating": 1,
+      "department": "Bottoms",
+      "text": "Not as shown I agree with the previous reviewer that the length is not at all what is shown in the picture. much shorter than that. and while the overall detail of the skirt is very nice, the elastic "
+    }
+  ]
+}
