@@ -1,0 +1,180 @@
+{
+  "n_images": 8091,
+  "train_imgs": 6000,
+  "val_imgs": 1000,
+  "test_imgs": 1091,
+  "raw_vocab_size": 7443,
+  "vocab_size_min5": 2564,
+  "caption_mean_words": 10.81,
+  "caption_median_words": 10.0,
+  "m1_train_losses": [
+    4.6102,
+    3.4025,
+    3.0702,
+    2.888,
+    2.7623,
+    2.6655,
+    2.5896,
+    2.5226,
+    2.4654,
+    2.4166,
+    2.3722,
+    2.3316
+  ],
+  "m1_val_losses": [
+    3.6121,
+    3.1553,
+    2.9792,
+    2.8831,
+    2.8398,
+    2.8001,
+    2.7617,
+    2.7527,
+    2.7372,
+    2.7241,
+    2.7146,
+    2.7176
+  ],
+  "m1_time_sec": 902.2,
+  "m2_train_losses": [
+    4.5635,
+    3.3949,
+    3.0622,
+    2.8861,
+    2.7579,
+    2.6645,
+    2.5837,
+    2.5188,
+    2.4605,
+    2.4115,
+    2.3653,
+    2.3258
+  ],
+  "m2_val_losses": [
+    3.5974,
+    3.1594,
+    2.9939,
+    2.9031,
+    2.8504,
+    2.817,
+    2.7897,
+    2.7791,
+    2.7586,
+    2.7468,
+    2.7504,
+    2.7381
+  ],
+  "m2_time_sec": 1168.9,
+  "results": [
+    {
+      "Model": "ResNet-50 Merge",
+      "Decoding": "Greedy",
+      "BLEU-1": 59.64,
+      "BLEU-2": 41.69,
+      "BLEU-3": 28.14,
+      "BLEU-4": 18.82,
+      "Distinct Words": 392,
+      "Avg Len": 10.53
+    },
+    {
+      "Model": "ResNet-50 Merge",
+      "Decoding": "Beam k=3",
+      "BLEU-1": 61.29,
+      "BLEU-2": 43.42,
+      "BLEU-3": 30.28,
+      "BLEU-4": 20.87,
+      "Distinct Words": 373,
+      "Avg Len": 9.9
+    },
+    {
+      "Model": "ResNet-50 Merge",
+      "Decoding": "Beam k=5",
+      "BLEU-1": 61.08,
+      "BLEU-2": 43.19,
+      "BLEU-3": 30.17,
+      "BLEU-4": 20.85,
+      "Distinct Words": 359,
+      "Avg Len": 9.53
+    },
+    {
+      "Model": "EfficientNet-B0 Merge",
+      "Decoding": "Greedy",
+      "BLEU-1": 56.17,
+      "BLEU-2": 38.96,
+      "BLEU-3": 26.05,
+      "BLEU-4": 17.46,
+      "Distinct Words": 414,
+      "Avg Len": 11.48
+    },
+    {
+      "Model": "EfficientNet-B0 Merge",
+      "Decoding": "Beam k=3",
+      "BLEU-1": 59.57,
+      "BLEU-2": 41.69,
+      "BLEU-3": 28.56,
+      "BLEU-4": 19.48,
+      "Distinct Words": 413,
+      "Avg Len": 10.73
+    },
+    {
+      "Model": "EfficientNet-B0 Merge",
+      "Decoding": "Beam k=5",
+      "BLEU-1": 60.45,
+      "BLEU-2": 42.58,
+      "BLEU-3": 29.21,
+      "BLEU-4": 19.91,
+      "Distinct Words": 403,
+      "Avg Len": 10.33
+    }
+  ],
+  "examples": [
+    {
+      "quality": "Good",
+      "image": "2509824208_247aca3ea3.jpg",
+      "bleu2": 100.0,
+      "ref": "a brown dog is running on the grass",
+      "resnet50": "a brown dog is running through the grass",
+      "effnet": "a brown dog is running through the grass"
+    },
+    {
+      "quality": "Good",
+      "image": "3711611500_ea47b58b6f.jpg",
+      "bleu2": 100.0,
+      "ref": "a black dog jumping into some water to catch a red and blue frisbee",
+      "resnet50": "a black dog is jumping into the water",
+      "effnet": "a dog swimming in the water"
+    },
+    {
+      "quality": "Good",
+      "image": "3455898176_f0e003ce58.jpg",
+      "bleu2": 100.0,
+      "ref": "a brown dog jumping over an obstacle hurdle",
+      "resnet50": "a dog jumps over a hurdle",
+      "effnet": "a dog jumps over a hurdle"
+    },
+    {
+      "quality": "Poor",
+      "image": "3209620285_edfc479392.jpg",
+      "bleu2": 2.5,
+      "ref": "two men at the beach twirl sticks with fire at the ends",
+      "resnet50": "a man in a red jacket is holding a stick in his hand",
+      "effnet": "a man and a little boy are walking through the snow"
+    },
+    {
+      "quality": "Poor",
+      "image": "2862469183_a4334b904a.jpg",
+      "bleu2": 0,
+      "ref": "a big brown dog jumps over a small black dog",
+      "resnet50": "two dogs play in the grass",
+      "effnet": "two dogs are running through the grass"
+    },
+    {
+      "quality": "Poor",
+      "image": "2882743431_c3e6cd1b5c.jpg",
+      "bleu2": 0,
+      "ref": "a black dog bites a white dog on the grass",
+      "resnet50": "two dogs are playing tug of war",
+      "effnet": "a brown and white dog is playing with a frisbee in the grass"
+    }
+  ]
+}
