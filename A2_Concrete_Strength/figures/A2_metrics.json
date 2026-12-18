@@ -1,0 +1,163 @@
+{
+  "n_raw": 1030,
+  "n_dups_removed": 25,
+  "n_clean": 1005,
+  "n_missing": 0,
+  "target_min": 2.33,
+  "target_max": 82.6,
+  "target_mean": 35.25,
+  "target_std": 16.28,
+  "age_skew": 3.254,
+  "train_size": 804,
+  "test_size": 201,
+  "best_model": "Gradient Boosting",
+  "best_feature_set": "Engineered (10)",
+  "results": [
+    {
+      "Features": "Raw (8)",
+      "Model": "Linear Regression",
+      "Best Params": "default",
+      "CV RMSE Mean": 10.202,
+      "CV RMSE Std": 0.153,
+      "MAE": 8.895,
+      "RMSE": 11.191,
+      "R2": 0.5802
+    },
+    {
+      "Features": "Raw (8)",
+      "Model": "Polynomial + Ridge",
+      "Best Params": "{'poly__degree': 3, 'reg__alpha': 0.1}",
+      "CV RMSE Mean": 6.094,
+      "CV RMSE Std": 0.381,
+      "MAE": 4.67,
+      "RMSE": 6.517,
+      "R2": 0.8576
+    },
+    {
+      "Features": "Raw (8)",
+      "Model": "Random Forest",
+      "Best Params": "{'reg__max_depth': 15, 'reg__min_samples_leaf': 1, 'reg__n_estimators': 150}",
+      "CV RMSE Mean": 5.349,
+      "CV RMSE Std": 0.508,
+      "MAE": 3.528,
+      "RMSE": 5.222,
+      "R2": 0.9086
+    },
+    {
+      "Features": "Raw (8)",
+      "Model": "Gradient Boosting",
+      "Best Params": "{'reg__learning_rate': 0.1, 'reg__max_depth': 4, 'reg__n_estimators': 300}",
+      "CV RMSE Mean": 4.666,
+      "CV RMSE Std": 0.478,
+      "MAE": 2.759,
+      "RMSE": 4.194,
+      "R2": 0.9411
+    },
+    {
+      "Features": "Raw (8)",
+      "Model": "MLPRegressor",
+      "Best Params": "{'reg__alpha': 0.001, 'reg__hidden_layer_sizes': (64, 32)}",
+      "CV RMSE Mean": 6.257,
+      "CV RMSE Std": 0.484,
+      "MAE": 4.022,
+      "RMSE": 5.913,
+      "R2": 0.8828
+    },
+    {
+      "Features": "Engineered (10)",
+      "Model": "Linear Regression",
+      "Best Params": "default",
+      "CV RMSE Mean": 6.852,
+      "CV RMSE Std": 0.178,
+      "MAE": 5.769,
+      "RMSE": 7.448,
+      "R2": 0.8141
+    },
+    {
+      "Features": "Engineered (10)",
+      "Model": "Polynomial + Ridge",
+      "Best Params": "{'poly__degree': 3, 'reg__alpha': 0.1}",
+      "CV RMSE Mean": 5.234,
+      "CV RMSE Std": 0.519,
+      "MAE": 3.834,
+      "RMSE": 5.497,
+      "R2": 0.8987
+    },
+    {
+      "Features": "Engineered (10)",
+      "Model": "Random Forest",
+      "Best Params": "{'reg__max_depth': None, 'reg__min_samples_leaf': 1, 'reg__n_estimators': 300}",
+      "CV RMSE Mean": 5.17,
+      "CV RMSE Std": 0.332,
+      "MAE": 3.381,
+      "RMSE": 4.887,
+      "R2": 0.9199
+    },
+    {
+      "Features": "Engineered (10)",
+      "Model": "Gradient Boosting",
+      "Best Params": "{'reg__learning_rate': 0.1, 'reg__max_depth': 5, 'reg__n_estimators': 300}",
+      "CV RMSE Mean": 4.478,
+      "CV RMSE Std": 0.424,
+      "MAE": 2.515,
+      "RMSE": 4.191,
+      "R2": 0.9411
+    },
+    {
+      "Features": "Engineered (10)",
+      "Model": "MLPRegressor",
+      "Best Params": "{'reg__alpha': 0.01, 'reg__hidden_layer_sizes': (128, 64)}",
+      "CV RMSE Mean": 5.378,
+      "CV RMSE Std": 0.332,
+      "MAE": 3.398,
+      "RMSE": 4.863,
+      "R2": 0.9207
+    }
+  ],
+  "age_band_errors": [
+    {
+      "Age_Band": "1-7d (Young)",
+      "Count": 56,
+      "MAE": 2.527,
+      "RMSE": 3.476
+    },
+    {
+      "Age_Band": "8-28d (Std)",
+      "Count": 89,
+      "MAE": 3.052,
+      "RMSE": 5.395
+    },
+    {
+      "Age_Band": "29-90d",
+      "Count": 27,
+      "MAE": 1.681,
+      "RMSE": 2.192
+    },
+    {
+      "Age_Band": ">90d",
+      "Count": 29,
+      "MAE": 1.616,
+      "RMSE": 2.144
+    }
+  ],
+  "gb_importances": {
+    "Water_Cement": 0.3495,
+    "Age": 0.1911,
+    "Log_Age": 0.1894,
+    "Blast_Furnace_Slag": 0.0782,
+    "Superplasticizer": 0.0639,
+    "Fine_Aggregate": 0.0426,
+    "Water": 0.0299,
+    "Cement": 0.0235,
+    "Coarse_Aggregate": 0.0203,
+    "Fly_Ash": 0.0117
+  },
+  "largest_error": {
+    "Cement": 315.0,
+    "Water": 145.0,
+    "Age": 28,
+    "Actual": 81.75,
+    "Predicted": 50.6,
+    "Abs_Error": 31.15
+  }
+}
