@@ -1,0 +1,120 @@
+{
+  "n_raw": 17880,
+  "n_dups_removed": 281,
+  "n_clean": 17599,
+  "n_fraud": 856,
+  "fraud_pct": 4.86,
+  "train_size": 12319,
+  "val_size": 2640,
+  "test_size": 2640,
+  "dummy_accuracy": 0.9515,
+  "best_model": "Linear SVM (Calibrated)",
+  "results": [
+    {
+      "Model": "Logistic Regression",
+      "Search Space": "C in {0.5,1,3,10}, balanced",
+      "Selected": "C=10.0, t=0.690",
+      "Accuracy": 0.986,
+      "Precision (Fraud)": 0.8889,
+      "Recall (Fraud)": 0.8125,
+      "F1 (Fraud)": 0.849,
+      "PR-AUC": 0.9246,
+      "ROC-AUC": 0.9895
+    },
+    {
+      "Model": "Linear SVM (Calibrated)",
+      "Search Space": "C in {0.1,0.5,1,2}, balanced",
+      "Selected": "C=1.0, t=0.390",
+      "Accuracy": 0.9871,
+      "Precision (Fraud)": 0.8983,
+      "Recall (Fraud)": 0.8281,
+      "F1 (Fraud)": 0.8618,
+      "PR-AUC": 0.9298,
+      "ROC-AUC": 0.99
+    },
+    {
+      "Model": "LightGBM",
+      "Search Space": "leaves in {31,63}, n in {200,400}, balanced",
+      "Selected": "leaves=31, n=400, t=0.371",
+      "Accuracy": 0.9871,
+      "Precision (Fraud)": 0.9123,
+      "Recall (Fraud)": 0.8125,
+      "F1 (Fraud)": 0.8595,
+      "PR-AUC": 0.9398,
+      "ROC-AUC": 0.9944
+    }
+  ],
+  "ablation": [
+    {
+      "Modality": "Structured",
+      "Threshold": 0.166,
+      "Precision": 0.4375,
+      "Recall": 0.6562,
+      "F1 (Fraud)": 0.525,
+      "PR-AUC": 0.5011,
+      "ROC-AUC": 0.9266
+    },
+    {
+      "Modality": "Text",
+      "Threshold": 0.358,
+      "Precision": 0.8718,
+      "Recall": 0.7969,
+      "F1 (Fraud)": 0.8327,
+      "PR-AUC": 0.9038,
+      "ROC-AUC": 0.9881
+    },
+    {
+      "Modality": "Combined",
+      "Threshold": 0.39,
+      "Precision": 0.8983,
+      "Recall": 0.8281,
+      "F1 (Fraud)": 0.8618,
+      "PR-AUC": 0.9298,
+      "ROC-AUC": 0.99
+    }
+  ],
+  "top_fraud_features": {
+    "txt__link url": 7.136,
+    "txt__link": 5.416,
+    "txt__aptitude staffing": 4.548,
+    "txt__earn": 4.272,
+    "txt__sales executive": 4.082,
+    "txt__hotel": 3.817,
+    "txt__high school": 3.634,
+    "txt__bottom line": 3.509
+  },
+  "top_real_features": {
+    "cat__industry_Internet": -3.943,
+    "cat__country_GR": -3.473,
+    "txt__client": -3.258,
+    "num__text_word_count": -3.165,
+    "txt__web": -3.111,
+    "cat__function_Health Care Provider": -3.047
+  },
+  "fp_examples": [
+    {
+      "title": "Hiring for all FOH and BOH Positions!",
+      "has_logo": 0,
+      "miss_profile": 1,
+      "employment_type": "Missing",
+      "prob": 0.438,
+      "snippet": "Hiring for all FOH and BOH Positions! Trudy\u2019s is always looking for the best!The benefits of working for Trudy\u2019s include free meals, employee discounts, paid vacations, daily conte"
+    },
+    {
+      "title": "Front Desk",
+      "has_logo": 1,
+      "miss_profile": 0,
+      "employment_type": "Full-time",
+      "prob": 0.448,
+      "snippet": "Front Desk Senior Nannies Home Care Services was founded nearly a decade ago by Claudia Wechter with the goal of providing the best in-home care possible for Florida residents. We "
+    },
+    {
+      "title": "Surveyors / Order Takers",
+      "has_logo": 0,
+      "miss_profile": 1,
+      "employment_type": "Part-time",
+      "prob": 0.85,
+      "snippet": "Surveyors / Order Takers Get paid $12 per hour to walk 3 miles per day. Customer service skills are required. We train.Part-Time, 9AM to 1PM, perfect for semi-retired people or adu"
+    }
+  ]
+}
