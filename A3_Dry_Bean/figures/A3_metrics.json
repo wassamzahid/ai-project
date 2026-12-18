@@ -1,0 +1,200 @@
+{
+  "n_raw": 13611,
+  "n_dups_removed": 68,
+  "n_clean": 13543,
+  "n_missing": 0,
+  "class_counts": {
+    "DERMASON": 3546,
+    "SIRA": 2636,
+    "SEKER": 2027,
+    "HOROZ": 1860,
+    "CALI": 1630,
+    "BARBUNYA": 1322,
+    "BOMBAY": 522
+  },
+  "train_size": 9480,
+  "val_size": 2031,
+  "test_size": 2032,
+  "high_corr_pairs_090": 21,
+  "top5_anova_features": {
+    "Area": 29014.8,
+    "ConvexArea": 28960.4,
+    "EquivDiameter": 25488.2,
+    "Perimeter": 24327.0,
+    "MinorAxisLength": 22431.9
+  },
+  "best_model": "MLPClassifier",
+  "results": [
+    {
+      "Model": "LogReg (cw=None)",
+      "Search Space": "C in {0.1,1,10,50}, cw=None",
+      "Selected": "C=50.0",
+      "Val Macro-F1": 0.932,
+      "Accuracy": 0.9222,
+      "Macro-F1": 0.9353,
+      "Weighted-F1": 0.9224
+    },
+    {
+      "Model": "LogReg (cw=balanced)",
+      "Search Space": "C in {0.1,1,10,50}, cw=balanced",
+      "Selected": "C=1.0",
+      "Val Macro-F1": 0.9289,
+      "Accuracy": 0.9173,
+      "Macro-F1": 0.9327,
+      "Weighted-F1": 0.9175
+    },
+    {
+      "Model": "SVM-RBF (cw=None)",
+      "Search Space": "C in {1,10,50}, g in {scale,0.05}, cw=None",
+      "Selected": "C=1.0, gamma=scale",
+      "Val Macro-F1": 0.9386,
+      "Accuracy": 0.9208,
+      "Macro-F1": 0.9341,
+      "Weighted-F1": 0.9208
+    },
+    {
+      "Model": "SVM-RBF (cw=balanced)",
+      "Search Space": "C in {1,10,50}, g in {scale,0.05}, cw=balanced",
+      "Selected": "C=50.0, gamma=scale",
+      "Val Macro-F1": 0.9405,
+      "Accuracy": 0.9208,
+      "Macro-F1": 0.9339,
+      "Weighted-F1": 0.9208
+    },
+    {
+      "Model": "RandomForest (cw=None)",
+      "Search Space": "n in {150,300}, depth in {None,15}, cw=None",
+      "Selected": "n=300, depth=15",
+      "Val Macro-F1": 0.9337,
+      "Accuracy": 0.9178,
+      "Macro-F1": 0.9313,
+      "Weighted-F1": 0.9178
+    },
+    {
+      "Model": "RandomForest (cw=balanced)",
+      "Search Space": "n in {150,300}, depth in {None,15}, cw=balanced",
+      "Selected": "n=300, depth=None",
+      "Val Macro-F1": 0.9307,
+      "Accuracy": 0.9158,
+      "Macro-F1": 0.9295,
+      "Weighted-F1": 0.9158
+    },
+    {
+      "Model": "MLPClassifier",
+      "Search Space": "hidden in {(64,32),(128,64)}, alpha in {1e-4,1e-3}",
+      "Selected": "hidden=(64, 32), alpha=0.0001",
+      "Val Macro-F1": 0.9363,
+      "Accuracy": 0.9237,
+      "Macro-F1": 0.9363,
+      "Weighted-F1": 0.9239
+    }
+  ],
+  "per_class": [
+    {
+      "Class": "BARBUNYA",
+      "Support": 198,
+      "Precision": 0.9526,
+      "Recall": 0.9141,
+      "F1": 0.933
+    },
+    {
+      "Class": "BOMBAY",
+      "Support": 78,
+      "Precision": 1.0,
+      "Recall": 0.9872,
+      "F1": 0.9935
+    },
+    {
+      "Class": "CALI",
+      "Support": 245,
+      "Precision": 0.9213,
+      "Recall": 0.9551,
+      "F1": 0.9379
+    },
+    {
+      "Class": "DERMASON",
+      "Support": 532,
+      "Precision": 0.9293,
+      "Recall": 0.8891,
+      "F1": 0.9087
+    },
+    {
+      "Class": "HOROZ",
+      "Support": 279,
+      "Precision": 0.9601,
+      "Recall": 0.9498,
+      "F1": 0.955
+    },
+    {
+      "Class": "SEKER",
+      "Support": 304,
+      "Precision": 0.945,
+      "Recall": 0.9605,
+      "F1": 0.9527
+    },
+    {
+      "Class": "SIRA",
+      "Support": 396,
+      "Precision": 0.8513,
+      "Recall": 0.8965,
+      "F1": 0.8733
+    }
+  ],
+  "pca_results": [
+    {
+      "k": 2,
+      "Variance Explained": 0.8191,
+      "Test Macro-F1": 0.8637,
+      "Test Accuracy": 0.8676,
+      "Pct of Best Macro-F1": 92.25
+    },
+    {
+      "k": 4,
+      "Variance Explained": 0.9507,
+      "Test Macro-F1": 0.8949,
+      "Test Accuracy": 0.8917,
+      "Pct of Best Macro-F1": 95.58
+    },
+    {
+      "k": 8,
+      "Variance Explained": 0.9993,
+      "Test Macro-F1": 0.9361,
+      "Test Accuracy": 0.9232,
+      "Pct of Best Macro-F1": 99.98
+    },
+    {
+      "k": 16,
+      "Variance Explained": 1.0,
+      "Test Macro-F1": 0.9353,
+      "Test Accuracy": 0.9227,
+      "Pct of Best Macro-F1": 99.89
+    }
+  ],
+  "top_confusions": [
+    {
+      "true": "DERMASON",
+      "pred": "SIRA",
+      "count": 50
+    },
+    {
+      "true": "SIRA",
+      "pred": "DERMASON",
+      "count": 30
+    },
+    {
+      "true": "BARBUNYA",
+      "pred": "CALI",
+      "count": 9
+    },
+    {
+      "true": "DERMASON",
+      "pred": "SEKER",
+      "count": 9
+    },
+    {
+      "true": "HOROZ",
+      "pred": "CALI",
+      "count": 9
+    }
+  ]
+}
