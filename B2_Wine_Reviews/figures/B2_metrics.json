@@ -1,0 +1,145 @@
+{
+  "n_raw": 129971,
+  "n_dups_removed": 9983,
+  "n_clean": 119988,
+  "missing_price_pct": 7.0,
+  "points_mean": 88.44,
+  "points_std": 3.09,
+  "corr_log_price": 0.6177,
+  "corr_desc_len": 0.5218,
+  "train_size": 95990,
+  "val_size": 11999,
+  "test_size": 11999,
+  "tuned_params": {
+    "ridge_alpha": 1.0,
+    "sgd_alpha": 1e-05,
+    "lgbm_leaves": 63,
+    "lgbm_n": 500
+  },
+  "best_model": "LightGBM",
+  "results": [
+    {
+      "Modality": "Baseline",
+      "Model": "Mean Baseline",
+      "MAE": 2.529,
+      "RMSE": 3.0923,
+      "R2": -0.0
+    },
+    {
+      "Modality": "Metadata",
+      "Model": "Ridge",
+      "MAE": 1.828,
+      "RMSE": 2.3135,
+      "R2": 0.4403
+    },
+    {
+      "Modality": "Metadata",
+      "Model": "SGDRegressor",
+      "MAE": 1.8438,
+      "RMSE": 2.3437,
+      "R2": 0.4256
+    },
+    {
+      "Modality": "Metadata",
+      "Model": "LightGBM",
+      "MAE": 1.7509,
+      "RMSE": 2.2244,
+      "R2": 0.4826
+    },
+    {
+      "Modality": "Text",
+      "Model": "Ridge",
+      "MAE": 1.3008,
+      "RMSE": 1.647,
+      "R2": 0.7163
+    },
+    {
+      "Modality": "Text",
+      "Model": "SGDRegressor",
+      "MAE": 1.9568,
+      "RMSE": 2.4961,
+      "R2": 0.3485
+    },
+    {
+      "Modality": "Text",
+      "Model": "LightGBM",
+      "MAE": 1.3016,
+      "RMSE": 1.6588,
+      "R2": 0.7123
+    },
+    {
+      "Modality": "Combined",
+      "Model": "Ridge",
+      "MAE": 1.1446,
+      "RMSE": 1.4608,
+      "R2": 0.7769
+    },
+    {
+      "Modality": "Combined",
+      "Model": "SGDRegressor",
+      "MAE": 1.1712,
+      "RMSE": 1.5042,
+      "R2": 0.7634
+    },
+    {
+      "Modality": "Combined",
+      "Model": "LightGBM",
+      "MAE": 1.1231,
+      "RMSE": 1.4419,
+      "R2": 0.7826
+    }
+  ],
+  "band_errors": [
+    {
+      "band": "80-84",
+      "Count": 1216,
+      "Mean_Pred": 84.312,
+      "MAE": 1.417,
+      "RMSE": 1.792
+    },
+    {
+      "band": "85-89",
+      "Count": 6248,
+      "Mean_Pred": 87.42,
+      "MAE": 1.005,
+      "RMSE": 1.283
+    },
+    {
+      "band": "90-94",
+      "Count": 4299,
+      "Mean_Pred": 90.749,
+      "MAE": 1.162,
+      "RMSE": 1.476
+    },
+    {
+      "band": "95-100",
+      "Count": 236,
+      "Mean_Pred": 93.732,
+      "MAE": 2.01,
+      "RMSE": 2.429
+    }
+  ],
+  "top_pos_words": {
+    "gorgeous": 8.446,
+    "superb": 7.949,
+    "beautiful": 7.394,
+    "delicious": 7.364,
+    "complex": 7.124,
+    "stunning": 6.893,
+    "96": 6.816,
+    "tremendous": 6.549
+  },
+  "top_neg_words": {
+    "lacks": -6.024,
+    "weird": -5.497,
+    "odd": -5.219,
+    "sour": -5.136,
+    "strange": -4.69,
+    "puckering": -4.563,
+    "vegetal": -4.543,
+    "thin": -4.432
+  },
+  "leakage_overlap_pct": 13.91,
+  "leaky_ridge_rmse": 1.449,
+  "leaky_ridge_r2": 0.7788
+}
