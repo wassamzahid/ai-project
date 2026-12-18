@@ -1,0 +1,31 @@
+# Datasets and large files (> 50 MB)
+**/data/*
+!**/data/README.md
+*.csv
+*.zip
+*.tar.gz
+*.parquet
+*.jpg
+*.jpeg
+*.png
+!**/figures/*.png
+
+# Large model checkpoints (> 50 MB)
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.safetensors
+*.bin
+checkpoints/
+
+# Environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.cache/
+wandb/
